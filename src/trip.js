@@ -29,7 +29,6 @@ module.exports = {
     { group: 'By December 18', items: [
       { k: 'Lightning Lane Multi Pass', sub: 'Opens Fri Dec 18, 6:00 AM Central · for 5', cost: 'about $240', tix: 'll' },
       { k: 'My Disney Experience app', sub: 'All three adults · link rooms and tickets, check in online' },
-      { k: 'A bed for Saturday, January 2', sub: "Chattanooga, on the way home · Bridget's family if they are home, or a hotel" },
       { k: 'Rental van details', sub: 'Seven seats plus luggage · three car seats and a booster · every driver on the agreement', tix: 'van' }
     ] },
     { group: 'The week before', items: [
@@ -50,8 +49,8 @@ module.exports = {
       stops: [
         { t: '5:15', ap: 'PM CT', m: 1095, kind: 'prep', title: 'Dinner, pajamas, last bags', note: 'Eat at home so nobody needs a food stop for hours. Each girl gets a pillow and a blanket at her seat.' },
         { t: '6:00', ap: 'PM CT', m: 1140, kind: 'go', title: 'Pull out of Barrington', note: 'I-90 east, I-294 south and I-80/94 east to I-65 south at Gary.' },
-        { leg: 'Drive', icon: 'taxi', text: '2 hr 55 min · I-65 south · the clock jumps to Eastern in Indiana', to: 'Lebanon, IN' },
-        { t: '9:55', ap: 'PM ET', m: 1315, kind: 'stop', title: 'Stop 1: Lebanon, Indiana', place: 'I-65 exits 139 and 140', note: '20 minutes. Top off fuel, bathrooms, teeth brushed, lights out. First driver change.', alt: ['Not checked', 'Which stations are open on Christmas Eve night. Any open one works.'] },
+        { leg: 'Drive', icon: 'taxi', text: '2 hr 55 min · I-65 south · the clock jumps to Eastern in Indiana', to: 'Flying J Travel Center, 520 S State Rd 39, Lebanon, IN 46052' },
+        { t: '9:55', ap: 'PM ET', m: 1315, kind: 'stop', title: 'Stop 1: Flying J, Lebanon, Indiana', place: 'I-65 exit 139 · 520 S State Rd 39', addr: 'Flying J Travel Center, 520 S State Rd 39, Lebanon, IN 46052', note: '20 minutes. Top off fuel, bathrooms, teeth brushed, lights out. First driver change.', alt: ['Hours', 'Listed as open 24 hours. I could not confirm Christmas Eve separately.'] },
         { leg: 'Drive', icon: 'taxi', text: '3 hr 40 min · I-65 south through Louisville · back to Central time in Kentucky', to: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171" }
       ],
       planb: "If everyone is fading, stop. Nashville and Chattanooga have hotels right off the interstate, and the hotel in Florida does not need you before 3:00 PM. If the forecast shows snow or ice in Indiana or Kentucky, leave earlier in the day." },
@@ -66,9 +65,9 @@ module.exports = {
         { t: '6:25', ap: 'AM', m: 385, kind: 'stop', title: "Stop 3: Buc-ee's, Adairsville", place: 'I-75 exit 310, Georgia', addr: "Buc-ee's, 601 Union Grove Rd SE, Adairsville, GA 30103", note: '25 minutes. Fuel, coffee, driver change.' },
         { leg: 'Drive', icon: 'taxi', text: '2 hr 29 min · through Atlanta on a quiet Christmas morning', to: "Buc-ee's, 7001 Russell Pkwy, Fort Valley, GA 31030" },
         { t: '9:20', ap: 'AM', m: 560, kind: 'meal', label: 'Breakfast', feature: true, title: "Christmas breakfast at Buc-ee's", place: 'I-75 exit 144, Fort Valley, Georgia', addr: "Buc-ee's, 7001 Russell Pkwy, Fort Valley, GA 31030", note: '45 minutes. Stockings in the van, everyone into day clothes, fuel.' },
-        { leg: 'Drive', icon: 'taxi', text: '2 hr 40 min · I-75 south into Florida', to: 'Lake City, FL' },
-        { t: '12:45', ap: 'PM', m: 765, kind: 'stop', title: 'Stop 5: Lake City, Florida', place: 'I-75 exit 427', note: '20 minutes. Fuel, bathrooms, snacks.' },
-        { leg: 'Drive', icon: 'taxi', text: "2 hr 25 min · I-75, Florida's Turnpike, I-4 west to exit 67", to: RIVERSIDE },
+        { leg: 'Drive', icon: 'taxi', text: 'about 2 hr 50 min · I-75 south into Florida', to: "Love's Travel Stop, 13700 US-441, Lake City, FL 32025" },
+        { t: '12:55', ap: 'PM', m: 775, kind: 'stop', title: "Stop 5: Love's, Lake City, Florida", place: 'I-75 exit 414 · 13700 US-441', addr: "Love's Travel Stop, 13700 US-441, Lake City, FL 32025", note: '20 minutes. Fuel, bathrooms, snacks.', alt: ['Hours', 'Listed as open 24 hours. I could not confirm Christmas Day separately.'] },
+        { leg: 'Drive', icon: 'taxi', text: "about 2 hr 15 min · I-75, Florida's Turnpike, I-4 west to exit 67", to: RIVERSIDE },
         { t: '3:30', ap: 'PM', m: 930, kind: 'arrive', title: 'Port Orleans Riverside', place: '1251 Riverside Dr, Lake Buena Vista', addr: RIVERSIDE, note: 'Rooms are due at 3:00 PM. Watch the app for the room-ready text.', alt: ['Backup', 'If a room is not ready, Bell Services holds the bags and you go straight to the pool.'] },
         { t: '4:00', ap: 'PM', m: 960, kind: 'do', label: 'Pool', title: "Ol' Man Island pool", note: 'The main pool, with a slide. There are five quieter pools if it is crowded.' },
         { t: '5:30', ap: 'PM', m: 1050, kind: 'meal', label: 'Dinner', title: 'Riverside Mill Food Court', note: 'Quick service in the main building, a short walk from the pool. No booking.', alt: ['Backup', "Boatwright's Dining Hall next door is the sit-down option. Check the app for a table."] },
@@ -105,7 +104,7 @@ module.exports = {
         { t: '8:15', ap: 'AM', m: 495, kind: 'meal', label: 'Breakfast', title: 'Riverside Mill Food Court', note: 'Then load the van and check out in the app.' },
         { t: '9:45', ap: 'AM', m: 585, kind: 'go', title: 'Leave Riverside' },
         { leg: 'Drive', icon: 'taxi', text: '2 hr 15 min · I-4 west toward Tampa, then I-75 south', to: 'Marco Island, FL' },
-        { t: '12:00', ap: 'PM', m: 720, kind: 'meal', label: 'Lunch', title: 'Lunch stop near Venice', place: 'I-75 exits 193 to 170', note: '45 minutes for lunch, fuel and bathrooms. Venice or Port Charlotte both work.' },
+        { t: '12:00', ap: 'PM', m: 720, kind: 'meal', label: 'Lunch', title: 'Lunch stop: Port Charlotte', place: 'I-75 exit 170, Kings Highway', addr: '900 Kings Hwy, Port Charlotte, FL 33980', note: '45 minutes for lunch, fuel and bathrooms. There is fuel on both sides of the exit and places to eat.' },
         { leg: 'Drive', icon: 'taxi', text: '1 hr 15 min · I-75 south to exit 101, then Collier Blvd', to: 'Marco Island, FL' },
         { t: '2:00', ap: 'PM', m: 840, kind: 'stop', label: 'Groceries', title: 'Grocery stop', note: '30 minutes on Collier Blvd or on the island.' },
         { t: '2:30', ap: 'PM', m: 870, kind: 'arrive', feature: true, title: 'Marco Island', addr: 'Marco Island, FL', note: 'Between 2:30 and 3:30, depending on traffic. Unload, then the beach.' }
@@ -126,73 +125,71 @@ module.exports = {
       ],
       planb: 'A rainy day: Mackle Park has a community center, and the island has a movie theater.' },
 
-    { date: '2027-01-02', strip: ['Sat', '2'], short: 'Sat · Jan 2', word: 'six', long: 'Saturday, January 2', title: 'North to Chattanooga',
-      toc: 'Leave at 9:00 AM · 761 miles · Chattanooga by 9:15 PM', icon: 'taxi', pace: 3, art: 'road',
-      lede: 'The drive home takes two days, with a night in Chattanooga near the halfway point. Today is the long one: almost eleven hours of driving and two stops.',
-      facts: [['Leave', '9:00 AM'], ['Driving', '10 hr 47'], ['Miles', '761'], ['Arrive', '9:15 PM']],
+    { date: '2027-01-02', strip: ['Sat', '2'], short: 'Sat · Jan 2', word: 'six', long: 'Saturday, January 2', title: 'Driving home, day and night',
+      toc: 'Leave at 9:00 AM · straight through · four stops before midnight', icon: 'taxi', pace: 3, art: 'road',
+      lede: 'Straight through, the way you came down: three adults taking turns and the girls asleep for the long middle. Home is about 23 hours away with stops.',
+      facts: [['Leave', '9:00 AM'], ['Driving', '20 hr 27'], ['Miles', '1,394'], ['Home', '7:00 AM CT']],
       stops: [
         { t: '8:00', ap: 'AM', m: 480, kind: 'prep', title: 'Pack up and check out', note: 'Breakfast, load the van, a last look for shells and chargers.', alt: ['Not confirmed', 'The checkout time. Ask the host.'] },
-        { t: '9:00', ap: 'AM', m: 540, kind: 'go', title: 'Leave Marco Island', note: 'Collier Blvd to I-75 north, and stay on it all day.' },
-        { leg: 'Drive', icon: 'taxi', text: '3 hr 35 min · 248 miles · I-75 north past Tampa', to: 'Wildwood, FL' },
-        { t: '12:35', ap: 'PM', m: 755, kind: 'meal', label: 'Lunch', title: 'Lunch stop: Wildwood, Florida', place: 'I-75 exit 329', note: '45 minutes for lunch, fuel and bathrooms.' },
+        { t: '9:00', ap: 'AM', m: 540, kind: 'go', title: 'Leave Marco Island', note: 'Collier Blvd to I-75 north, and stay on it to Chattanooga.' },
+        { leg: 'Drive', icon: 'taxi', text: '3 hr 35 min · 248 miles · I-75 north past Tampa', to: 'Pilot Travel Center, 493 FL-44, Wildwood, FL 34785' },
+        { t: '12:35', ap: 'PM', m: 755, kind: 'meal', label: 'Lunch', title: 'Pilot Travel Center, Wildwood', place: 'I-75 exit 329 · 493 FL-44, Florida', addr: 'Pilot Travel Center, 493 FL-44, Wildwood, FL 34785', note: '45 minutes for lunch, fuel and bathrooms. Listed as open 24 hours.' },
         { leg: 'Drive', icon: 'taxi', text: '4 hr · 293 miles · into Georgia', to: "Buc-ee's, 7001 Russell Pkwy, Fort Valley, GA 31030" },
-        { t: '5:20', ap: 'PM', m: 1040, kind: 'meal', label: 'Dinner', title: "Dinner at Buc-ee's, Fort Valley", place: 'I-75 exit 144, Georgia', addr: "Buc-ee's, 7001 Russell Pkwy, Fort Valley, GA 31030", note: '45 minutes. The same one as Christmas breakfast. Pajamas on before you leave.' },
-        { leg: 'Drive', icon: 'taxi', text: '3 hr 12 min · 220 miles · through Atlanta after dark', to: 'Chattanooga, TN' },
-        { t: '9:15', ap: 'PM', m: 1275, kind: 'arrive', feature: true, title: 'Chattanooga', addr: 'Chattanooga, TN', note: "Bridget's family if they are home, or a hotel just off the interstate.", alt: ['Shorter day', 'Stop near Adairsville or Cartersville, Georgia, about 45 minutes sooner, and drive that much more tomorrow.'] }
+        { t: '5:20', ap: 'PM', m: 1040, kind: 'meal', label: 'Dinner', title: "Buc-ee's, Fort Valley", place: 'I-75 exit 144, Georgia', addr: "Buc-ee's, 7001 Russell Pkwy, Fort Valley, GA 31030", note: '45 minutes. The same one as Christmas breakfast. Pajamas on before you leave.' },
+        { leg: 'Drive', icon: 'taxi', text: '2 hr 29 min · 161 miles · through Atlanta after dark', to: "Buc-ee's, 601 Union Grove Rd SE, Adairsville, GA 30103" },
+        { t: '8:35', ap: 'PM', m: 1235, kind: 'stop', title: "Buc-ee's, Adairsville", place: 'I-75 exit 310, Georgia', addr: "Buc-ee's, 601 Union Grove Rd SE, Adairsville, GA 30103", note: '20 minutes. Fuel and a driver change while the girls sleep.' },
+        { leg: 'Drive', icon: 'taxi', text: '3 hr 56 min · 258 miles · Chattanooga, Nashville, and back to Central time', to: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171" },
+        { t: '11:50', ap: 'PM CT', m: 1439, kind: 'stop', title: "Buc-ee's, Smiths Grove", place: 'I-65 exit 38, Kentucky', addr: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171", note: '25 minutes. Fuel, coffee, driver change. It is 12:50 AM Eastern.' }
       ],
-      planb: 'To do it in one push instead: the drive is 20 hr 23 min and 1,384 miles straight through. Leaving at 9:00 AM puts you home around 7:00 AM Sunday, after driving all night on a full day awake. Two days is the safer plan with the girls.' },
+      planb: "If the drivers are fading, stop. Chattanooga is about 45 minutes past Adairsville, where Bridget's family may be home, and there are hotels off the interstate. The other way to do this is the way you came down: leave Friday evening after dinner, drive through the night, and be home Saturday afternoon. That costs the last night on the island." },
 
-    { date: '2027-01-03', strip: ['Sun', '3'], short: 'Sun · Jan 3', word: 'seven', long: 'Sunday, January 3', title: 'Home',
-      toc: 'Leave at 8:00 AM · 642 miles · Barrington by 6:00 PM', icon: 'home', pace: 2, art: 'home',
-      lede: 'Nine and a half hours of driving, two stops, and home before bedtime. The clock changes three times on the way, and the phones handle it.',
-      facts: [['Leave', '8:00 AM ET'], ['Driving', '9 hr 36'], ['Miles', '642'], ['Home', '5:50 PM CT']],
+    { date: '2027-01-03', strip: ['Sun', '3'], short: 'Sun · Jan 3', word: 'seven', long: 'Sunday, January 3', title: 'Home by breakfast',
+      toc: 'Lebanon at 4:50 AM · Barrington about 7:00 AM', icon: 'home', pace: 2, art: 'home',
+      lede: 'The last two legs, in the dark. Whoever slept through Georgia drives now.',
+      facts: [['Last stop', '4:50 AM ET'], ['Home', '7:00 AM CT'], ['Left to drive', '6 hr 27'], ['Miles left', '434']],
       stops: [
-        { t: '7:15', ap: 'AM', m: 435, kind: 'prep', title: 'Breakfast and load up' },
-        { t: '8:00', ap: 'AM ET', m: 480, kind: 'go', title: 'Leave Chattanooga', note: 'I-24 west to Nashville, then I-65 north.' },
-        { leg: 'Drive', icon: 'taxi', text: '3 hr 9 min · 208 miles · Central time starts on the way', to: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171" },
-        { t: '10:10', ap: 'AM CT', m: 670, kind: 'stop', title: "Buc-ee's, Smiths Grove", place: 'I-65 exit 38, Kentucky', addr: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171", note: '30 minutes. Fuel, bathrooms, snacks.' },
-        { leg: 'Drive', icon: 'taxi', text: 'about 3 hr 30 min · I-65 north through Louisville and Indianapolis', to: 'Lebanon, IN' },
-        { t: '3:15', ap: 'PM ET', m: 915, kind: 'meal', label: 'Late lunch', title: 'Stop: Lebanon, Indiana', place: 'I-65 exits 139 and 140', note: '40 minutes. A meal and the last fuel.' },
+        { leg: 'Drive', icon: 'taxi', text: 'about 3 hr 30 min · I-65 north through Louisville and Indianapolis', to: 'Flying J Travel Center, 520 S State Rd 39, Lebanon, IN 46052' },
+        { t: '4:50', ap: 'AM ET', m: 290, kind: 'stop', title: 'Flying J, Lebanon, Indiana', place: 'I-65 exit 139 · 520 S State Rd 39', addr: 'Flying J Travel Center, 520 S State Rd 39, Lebanon, IN 46052', note: '20 minutes. The last fuel and driver change. Listed as open 24 hours.' },
         { leg: 'Drive', icon: 'taxi', text: '2 hr 55 min · I-65 to Gary, then I-80/94 and I-294', to: 'Barrington, IL' },
-        { t: '5:50', ap: 'PM CT', m: 1130, kind: 'arrive', feature: true, title: 'Home', note: 'Barrington, about 6:00 PM. Unload only what you need tonight.' }
+        { t: '7:00', ap: 'AM CT', m: 480, kind: 'arrive', feature: true, title: 'Home', note: 'Barrington, about 7:00 AM Central. Carry the girls in and leave the van for later.' }
       ],
-      planb: 'It is the last Sunday of the holidays, so allow an extra hour. If you are running late, skip the sit-down stop in Lebanon and eat in the van.' }
+      planb: 'This is the stretch where drivers get drowsy. Swap at any exit rather than push to the next stop.' }
   ],
 
   route: {
     intro: '1,204 miles to Disney, then about 237 more to the beach.',
     home: {
       title: 'The drive home',
-      intro: '1,384 miles straight through. This plan takes two days, with a night in Chattanooga.',
+      intro: '1,384 miles and 20 hr 23 min straight through. With five stops, about 23 hours door to door.',
       nodes: [
         { when: 'Sat Jan 2, 9:00 AM', name: 'Marco Island', sub: 'Mile 0 going home' },
         { road: '75', text: '3 hr 35 min · 248 miles' },
-        { when: 'Sat 12:35 PM', name: 'Wildwood, Florida', sub: 'Lunch · 45 min', addr: 'Wildwood, FL' },
+        { when: 'Sat 12:35 PM', name: 'Pilot, Wildwood, Florida', sub: 'Lunch · 45 min', addr: 'Pilot Travel Center, 493 FL-44, Wildwood, FL 34785' },
         { road: '75', text: '4 hr · 293 miles' },
         { when: 'Sat 5:20 PM', name: "Buc-ee's, Fort Valley, Georgia", sub: 'Dinner · 45 min · mile 541', addr: "Buc-ee's, 7001 Russell Pkwy, Fort Valley, GA 31030" },
-        { road: '75', text: '3 hr 12 min · 220 miles' },
-        { when: 'Sat 9:15 PM', name: 'Chattanooga, Tennessee', sub: 'Overnight · mile 761', addr: 'Chattanooga, TN', star: true },
-        { road: '24', text: '3 hr 9 min · 208 miles', zone: 'Central time in Kentucky' },
-        { when: 'Sun 10:10 AM CT', name: "Buc-ee's, Smiths Grove, Kentucky", sub: 'Stop · 30 min · mile 969', addr: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171" },
+        { road: '75', text: '2 hr 29 min · 161 miles' },
+        { when: 'Sat 8:35 PM', name: "Buc-ee's, Adairsville, Georgia", sub: 'Stop · 20 min · mile 702', addr: "Buc-ee's, 601 Union Grove Rd SE, Adairsville, GA 30103" },
+        { road: '24', text: '3 hr 56 min · 258 miles', zone: 'Central time starts in Tennessee' },
+        { when: 'Sat 11:50 PM CT', name: "Buc-ee's, Smiths Grove, Kentucky", sub: 'Stop · 25 min · mile 960', addr: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171" },
         { road: '65', text: 'about 3 hr 30 min', zone: 'Eastern time again in Indiana' },
-        { when: 'Sun 3:15 PM ET', name: 'Lebanon, Indiana', sub: 'Late lunch · 40 min', addr: 'Lebanon, IN' },
+        { when: 'Sun 4:50 AM ET', name: 'Flying J, Lebanon, Indiana', sub: 'Stop · 20 min', addr: 'Flying J Travel Center, 520 S State Rd 39, Lebanon, IN 46052' },
         { road: '65', text: '2 hr 55 min', zone: 'Central time from Gary on' },
-        { when: 'Sun 5:50 PM CT', name: 'Barrington, Illinois', sub: 'Home · mile 1,403', star: true }
+        { when: 'Sun 7:00 AM CT', name: 'Barrington, Illinois', sub: 'Home · mile 1,394', star: true }
       ]
     },
     nodes: [
       { when: 'Thu 6:00 PM CT', name: 'Barrington, Illinois', sub: 'Mile 0' },
       { road: '65', text: '2 hr 55 min', zone: 'Eastern time starts in Indiana' },
-      { when: 'Thu 9:55 PM ET', name: 'Lebanon, Indiana', sub: 'Stop 1 · 20 min', addr: 'Lebanon, IN' },
+      { when: 'Thu 9:55 PM ET', name: 'Flying J, Lebanon, Indiana', sub: 'Stop 1 · 20 min · I-65 exit 139', addr: 'Flying J Travel Center, 520 S State Rd 39, Lebanon, IN 46052' },
       { road: '65', text: '3 hr 40 min', zone: 'Back to Central time in Kentucky' },
       { when: 'Fri 12:55 AM CT', name: "Buc-ee's, Smiths Grove, Kentucky", sub: 'Stop 2 · 25 min · mile 433', addr: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171" },
       { road: '24', text: '3 hr 56 min · 258 miles', zone: 'Eastern time again near Chattanooga' },
       { when: 'Fri 6:25 AM ET', name: "Buc-ee's, Adairsville, Georgia", sub: 'Stop 3 · 25 min · mile 691', addr: "Buc-ee's, 601 Union Grove Rd SE, Adairsville, GA 30103" },
       { road: '75', text: '2 hr 29 min · 161 miles' },
       { when: 'Fri 9:20 AM', name: "Buc-ee's, Fort Valley, Georgia", sub: 'Christmas breakfast · 45 min · mile 852', addr: "Buc-ee's, 7001 Russell Pkwy, Fort Valley, GA 31030", star: true },
-      { road: '75', text: '2 hr 40 min' },
-      { when: 'Fri 12:45 PM', name: 'Lake City, Florida', sub: 'Stop 5 · 20 min', addr: 'Lake City, FL' },
-      { road: '4', text: '2 hr 25 min' },
+      { road: '75', text: 'about 2 hr 50 min' },
+      { when: 'Fri 12:55 PM', name: "Love's, Lake City, Florida", sub: 'Stop 5 · 20 min · I-75 exit 414', addr: "Love's Travel Stop, 13700 US-441, Lake City, FL 32025" },
+      { road: '4', text: 'about 2 hr 15 min' },
       { when: 'Fri 3:30 PM', name: 'Port Orleans Riverside', sub: 'Two nights · mile 1,204', addr: RIVERSIDE, star: true },
       { road: 'Bus', text: 'about 11 min' },
       { when: 'Sat Dec 26', name: 'Magic Kingdom', sub: 'Gates by 7:45 AM · fireworks at 8:00 PM', addr: 'Magic Kingdom Park, Lake Buena Vista, FL' },
@@ -218,8 +215,7 @@ module.exports = {
     drive: [
       { eyebrow: 'Down · Thursday, December 24', from: 'Barrington', at: '6:00 PM CT', to: 'Port Orleans Riverside', arr: '3:30 PM ET Friday', note: '1,204 miles and 18 hours of driving, about 20.5 hours with five stops. I-65 to Nashville, I-24 to Chattanooga, I-75 through Georgia, the Florida Turnpike, I-4.' },
       { eyebrow: 'On · Sunday, December 27', from: 'Port Orleans Riverside', at: '9:45 AM', to: 'Marco Island', arr: 'about 2:30 PM', note: 'About 3 hr 30 min. 237 miles by I-4 and I-75, or 204 miles on the toll route.' },
-      { eyebrow: 'Home · Saturday, January 2', from: 'Marco Island', at: '9:00 AM', to: 'Chattanooga', arr: '9:15 PM', note: '761 miles and 10 hr 47 min of driving, with lunch in Wildwood, Florida, and dinner at the Fort Valley Buc-ee\'s.' },
-      { eyebrow: 'Home · Sunday, January 3', from: 'Chattanooga', at: '8:00 AM ET', to: 'Barrington', arr: 'about 5:50 PM CT', note: '642 miles and 9 hr 36 min of driving. Straight through from Marco Island it is 1,384 miles and 20 hr 23 min.' }
+      { eyebrow: 'Home · Saturday, January 2', from: 'Marco Island', at: '9:00 AM', to: 'Barrington', arr: 'about 7:00 AM CT Sunday', note: '1,384 miles and 20 hr 23 min straight through, about 23 hours with five stops. I-75 to Chattanooga, I-24 to Nashville, I-65 home.' }
     ],
     driveCap: 'On the way down, leaving at 5:00 PM instead of 6:00 moves everything up an hour and gets you to the hotel by 2:30.',
     know: [
@@ -235,12 +231,12 @@ module.exports = {
     ],
     confirm: [
       ['Departure time', 'Every drive time on the way down assumes 6:00 PM.'],
-      ['The night of January 2', 'Chattanooga is the plan. Ask Bridget\'s family, or book a hotel.'],
+      ['Driving home straight through', 'Chattanooga is the place to stop if the drivers are tired.'],
       ['Airbnb checkout time', 'The plan has you leaving at 9:00 AM on January 2.'],
       ['New Year fireworks', 'Nothing announced for Naples that I could find.'],
       ['Parade times', 'Noon and 3:00 PM on the 26th are expected, not posted.'],
       ['Park hours', 'Check again the week before.'],
-      ['Stops 1 and 5', 'Lebanon and Lake City are ordinary highway exits. I did not check which stations are open on Christmas.'],
+      ['Christmas hours', "The Flying J in Lebanon and the Love's in Lake City are listed as open 24 hours. I could not confirm their holiday hours."],
       ['Boat to Disney Springs', 'Confirm the last boat back before you go.'],
       ["Your 2-year-old's birthday", 'A child who is 3 on December 26 needs a ticket.']
     ],
@@ -256,7 +252,6 @@ module.exports = {
       ['Five park tickets', '$1,129 with tax'],
       ['Lightning Lane for five', 'about $240'],
       ['Fuel, both ways', 'roughly $500'],
-      ['Hotel on January 2', 'if you need one'],
       ['Strollers at the park', '$46 if you rent a single and a double']
     ]
   }

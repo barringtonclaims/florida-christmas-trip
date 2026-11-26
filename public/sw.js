@@ -1,7 +1,7 @@
 // Keeps the trip app working offline. Each build has its own cache; the old one is dropped once the new one is complete.
 // FRESH files are fetched again for every build. KEEP files are named after their contents, so a copy already on the device is reused.
 // version.json is never kept: it is how the app learns that a newer copy exists.
-var V='florida-4f8ddcd2bb07',FRESH=['./','index.html'],KEEP=["t-17656c25156356e8.enc","icon-180.png","icon-512.png"];
+var V='florida-905491b93aee',FRESH=['./','index.html'],KEEP=["t-0aaa2ae602cb7eaf.enc","icon-180.png","icon-512.png"];
 function net(c,f){return fetch(new Request(f,{cache:'reload'})).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return c.put(f,r)})}
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){
  return KEEP.reduce(function(p,f){return p.then(function(){return caches.match(f).then(function(hit){return hit?c.put(f,hit):net(c,f)})})},Promise.resolve())
