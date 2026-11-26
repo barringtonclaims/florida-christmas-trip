@@ -1,3 +1,7 @@
+# the key that unlocks the trip: never commit it
+.trip-key
+# unencrypted preview from "node build.js --plain"
+preview.html
 .DS_Store
 .vercel
 node_modules

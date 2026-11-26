@@ -1,34 +1,38 @@
 # Florida Christmas Road Trip
 
-A small installable web app for the December 24 to 27, 2026 drive from Barrington to Marco Island, with a night at Port Orleans Riverside and a day at Magic Kingdom.
+The trip app for December 24 to 27, 2026: Barrington to Port Orleans Riverside, a day at Magic Kingdom, then Marco Island. It is built the same way as the Paris trip app and uses its stylesheet.
 
-It is a static site: no framework, no build step, no backend.
+## How it works
 
-## Deploy on Vercel
+- `public/` is the only folder Vercel serves. It holds a lock screen and the trip page as an encrypted file, so the public address shows nothing without the passphrase or the key.
+- The passphrase is the same one as the Paris app. Opening the app once puts the key in the address (`#k=...`), so an icon added to the iPhone home screen opens without asking.
+- A service worker keeps a copy on the phone, so the app works with no signal.
+- Boxes ticked on the To book list are saved on each phone. They do not sync.
 
-1. In Vercel, choose Add New, then Project, and import this repository.
-2. Leave the framework preset as Other and leave the build command and output directory empty.
-3. Deploy. Every push to `main` redeploys.
+## Change the plan
 
-## Put it on an iPhone
+1. Edit `src/trip.js`. That file is the whole trip: days, stops, bookings, tickets, info.
+2. Put the key in a file named `.trip-key` in this folder. The key is the part after `#k=` in the trip link. The file is ignored by git on purpose.
+3. Run `node build.js`. It needs Node and nothing else.
+4. Commit and push. Vercel redeploys, and open copies of the app offer the update.
 
-Open the Vercel URL in Safari, tap Share, then Add to Home Screen. It opens full screen from the icon and works offline after the first load.
+`node build.js --plain` also writes `preview.html`, an unlocked copy to look at locally. Do not commit it.
 
 ## Files
 
 | File | What it holds |
 | --- | --- |
-| `content.js` | The trip itself: days, stops, decisions, the to-book list, tips. Edit this to change the plan. |
-| `app.js` | The rendering engine. Reads `content.js` and draws the tabs, timelines and tracker. |
-| `styles.css` | The design system: color tokens, light and dark themes, type, components. |
-| `index.html` | The shell and the home screen meta tags. |
-| `sw.js` | Service worker for offline use. Bump `VERSION` when you add or rename a cached file. |
-| `manifest.webmanifest`, `icons/` | Home screen name and icons. |
-| `fonts/` | Bodoni Moda, Source Sans 3 and Barlow Semi Condensed, self-hosted under the SIL Open Font License. |
-| `vercel.json` | Response headers: no search indexing, fresh service worker, long-lived font caching. |
+| `src/trip.js` | The trip content. |
+| `src/render.js` | Turns the content into the page, with the same markup as the Paris app. |
+| `src/base.css` | The Paris app's stylesheet, without its photo rules. |
+| `src/extra.css` | The few styles this trip adds, mainly the route screen. |
+| `src/art.js` | The cover and the four day pictures, drawn as SVG. |
+| `src/app.js` | What runs in the unlocked page: countdown, today's stop, saved boxes, update check. |
+| `src/lock.html`, `src/sw.js` | The lock screen and the offline service worker. |
+| `build.js` | Renders, encrypts and writes `public/`. |
+| `vercel.json` | Serves `public/` only, and asks search engines to stay out. |
 
 ## Good to know
 
-- Decisions and to-book status are saved in the browser on each device. They do not sync between phones.
-- The Vercel URL is public to anyone who has it. The site asks search engines not to index it, and it leaves out names and the home address on purpose.
+- This repository holds the plan in plain text, so keep it private.
 - Prices, hours and drive times were checked on November 26, 2026.

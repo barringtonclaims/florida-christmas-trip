@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Florida">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Florida · December 2026</title>
+<style>
+:root{--paper:#f6f2ea;--surface:#fffdf8;--ink:#1d1c1a;--mute:#6a655c;--hair:#dcd5c6;--show:#84642a}
+@media(prefers-color-scheme:dark){:root{--paper:#111318;--surface:#181b22;--ink:#ece8df;--mute:#a19b8f;--hair:#2c303a;--show:#d8b56c}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Avenir Next","Avenir","Helvetica Neue",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:24px}
+.lock{width:100%;max-width:340px;text-align:center}
+.lock img{width:84px;height:84px;border-radius:19px;margin:0 auto 18px;display:block}
+h1{font:400 44px/1 Didot,"Bodoni 72","Hoefler Text","Times New Roman",serif;margin:0}
+.dates{font:600 11px/1.5 inherit;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:10px 0 26px}
+label{display:block;text-align:left;font:600 10.5px/1.5 inherit;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--hair);border-radius:10px;background:var(--surface);color:var(--ink);-webkit-appearance:none}
+input:focus{outline:2px solid var(--show);outline-offset:1px}
+button{width:100%;margin-top:12px;font:600 16px/1 inherit;padding:14px;border:0;border-radius:10px;background:var(--ink);color:var(--paper)}
+#msg{min-height:24px;margin:14px 0 0;font-size:14px;color:var(--mute)}
+#msg a{color:inherit}
+.hint{margin:18px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+[hidden]{display:none!important}
+</style></head><body>
+<main class="lock">
+<img src="icon-180.png" alt="">
+<h1>Florida</h1>
+<p class="dates">December 24 to 27, 2026</p>
+<form id="f" hidden>
+<label for="pw">Passphrase</label>
+<input id="pw" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go">
+<button type="submit">Open</button>
+</form>
+<p id="msg" role="status"></p>
+<p class="hint" id="hint" hidden>The same passphrase as the Paris trip. Asked once on each device. Spaces and capitals do not matter.</p>
+</main>
+<script>
+(function(){'use strict';
+var SALT='sr3J1EEcIE8rN44/NIZ4kA==',ITER=600000,KEY='florida2026-key',KEPT={"build":"d49a18ff1bdd","page":"t-e11fabb60d25d26c.enc","packs":[]};
+var $=function(i){return document.getElementById(i)},msg=$('msg'),form=$('f'),pw=$('pw'),hint=$('hint');
+function say(t){msg.textContent=t||''}
+function ask(t){form.hidden=false;hint.hidden=false;say(t)}
+function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function b64e(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'')}
+function b64u(u){return b64e(u).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64ud(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return b64d(s)}
+if(!window.crypto||!crypto.subtle){say('This page only works at its https address.');return}
+// the service worker downloads everything once and keeps it for offline use; the page then reads the trip from that copy
+var ready=('serviceWorker' in navigator)?navigator.serviceWorker.register('sw.js').then(function(){
+  return Promise.race([navigator.serviceWorker.ready,new Promise(function(r){setTimeout(r,60000)})])}).then(function(){
+  if(navigator.serviceWorker.controller)return;
+  return new Promise(function(r){navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,2500)})}).catch(function(){}):Promise.resolve();
+var data=null;
+function get(f){return fetch(f).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.arrayBuffer()}).then(function(b){return new Uint8Array(b)})}
+// which parts make up the newest copy: ask the network (3 seconds at most); offline, use the list this page was saved with
+function newest(){return new Promise(function(done){var t=setTimeout(function(){done(KEPT)},3000);
+  fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():KEPT}).then(function(j){clearTimeout(t);done(j&&j.page&&j.packs?j:KEPT)},function(){clearTimeout(t);done(KEPT)})})}
+function parts(L){return Promise.all([get(L.page)].concat(L.packs.map(get))).then(function(p){try{localStorage.setItem('florida2026-build',L.build)}catch(e){}return p})}
+function load(){if(!data)data=ready.then(newest).then(function(L){return parts(L).catch(function(e){if(L===KEPT)throw e;return parts(KEPT)})}).catch(function(e){data=null;throw e});return data}
+function derive(p){return crypto.subtle.importKey('raw',new TextEncoder().encode(norm(p)),'PBKDF2',false,['deriveBits']).then(function(k){
+  return crypto.subtle.deriveBits({name:'PBKDF2',salt:b64d(SALT),iterations:ITER,hash:'SHA-256'},k,256)}).then(function(b){return new Uint8Array(b)})}
+function show(raw){return load().then(function(parts){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(k){
+  return Promise.all(parts.map(function(d){return crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},k,d.subarray(12))}))})}).then(function(pts){
+  var td=new TextDecoder(),html=td.decode(pts[0]),pic={};
+  for(var i=1;i<pts.length;i++){var o=JSON.parse(td.decode(pts[i]));for(var h in o)pic[h]=o[h]}
+  html=html.replace(/%%A:([0-9a-f]{12})%%/g,function(m,h){return pic[h]||''});     // pictures, when a build has any, go back into the page
+  try{localStorage.setItem(KEY,b64e(raw))}catch(e){}
+  try{history.replaceState(null,'','#k='+b64u(raw))}catch(e){}
+  document.open();document.write(html);document.close()})}
+function wrong(e){return e&&e.name==='OperationError'}
+function offline(){msg.innerHTML='The trip could not be downloaded. Check the connection, then <a href="">try again</a>.'}
+// keys already on this device: one in the address (an icon added after opening carries it) and one saved by the browser
+var keys=[],m=location.hash.match(/k=([A-Za-z0-9_-]{40,})/);
+try{if(m)keys.push(b64ud(m[1]))}catch(e){}
+try{var sv=localStorage.getItem(KEY);if(sv)keys.push(b64d(sv))}catch(e){}
+function next(){var k=keys.shift();if(!k){try{localStorage.removeItem(KEY)}catch(x){}ask('Enter the passphrase.');return}
+  show(k).catch(function(e){if(wrong(e))next();else offline()})}
+if(keys.length){say('Opening…');next()}
+else{ask('Downloading the trip…');load().then(function(){say('')},offline)}
+form.addEventListener('submit',function(ev){ev.preventDefault();if(!norm(pw.value))return;say('Opening…');pw.blur();
+  derive(pw.value).then(show).catch(function(e){if(wrong(e))say('That passphrase did not open it. Check the spelling and try again.');else offline()})});
+})();
+</script>
+</body></html>
