@@ -8,18 +8,18 @@ try{
 var p=new Intl.DateTimeFormat('en-CA',{timeZone:C.tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=function(k){for(var i=0;i<p.length;i++)if(p[i].type===k)return p[i].value};
 var date=g('year')+'-'+g('month')+'-'+g('day'),min=(+g('hour')%24)*60+ +g('minute');
 var left=Math.round((Date.UTC(C.departs[0],C.departs[1],C.departs[2])-Date.parse(date+'T00:00:00Z'))/864e5),c=d.getElementById('count');
-var today=d.querySelector('.day[data-date="'+date+'"]');
+var today=d.querySelector('.day[data-date="'+date+'"]')||d.querySelector('.day[data-dates~="'+date+'"]');
 function t12(m){var h=Math.floor(m/60),mi=m%60;return((h%12)||12)+':'+(mi<10?'0':'')+mi+(h>=12?' PM':' AM')}
 if(today){
  // during the trip: open today's plan, mark the current stop, and say what is next
- var n=today.id.replace('day','');c.textContent='Today is day '+n+' of '+C.days;
+ var n=today.id.replace('day','');c.textContent='Today is day '+(1-left)+' of '+C.total;
  var stops=[].slice.call(today.querySelectorAll('.stop')),cur=null,next=null;
  stops.forEach(function(s){if(+s.dataset.t<=min)cur=s;else if(!next)next=s});
  d.getElementById('t-plan').checked=true;d.getElementById('d'+n).checked=true;
  if(cur){cur.classList.add('now');setTimeout(function(){cur.scrollIntoView({block:'center'})},60)}
  var nc=d.getElementById('nowcard'),name=function(s){return s.querySelector('h3').textContent};
  var dl=function(s){if(!s)return'';var q=s.previousElementSibling,a=s.querySelector('.acts a')||(q&&q.classList.contains('leg')?q.querySelector('a.go'):null);return a?'<a class="nd" href="'+a.getAttribute('href')+'">Directions</a>':''};
- nc.innerHTML=(cur?'<p><b>Now</b>'+name(cur)+'</p>':'')+(next?'<p><b>Next</b>'+t12(+next.dataset.t)+' ET · '+name(next)+dl(next)+'</p>':'<p><b>Next</b>Nothing more today</p>');
+ nc.innerHTML=!stops.length?'<p><b>Today</b>No schedule. The ideas are in the plan.</p>':(cur?'<p><b>Now</b>'+name(cur)+'</p>':'')+(next?'<p><b>Next</b>'+t12(+next.dataset.t)+' ET · '+name(next)+dl(next)+'</p>':'<p><b>Next</b>Nothing more today</p>');
  nc.style.display='block';
 }
 else if(left>1)c.textContent=left+' days until you leave';else if(left===1)c.textContent='You leave tomorrow';else if(left===0)c.textContent='You leave tonight';else c.style.display='none';

@@ -109,6 +109,23 @@ function scene(kind) {
     body = `<defs>${defsSky('s', [[0, '#070b20'], [0.7, '#1a1f4c'], [1, '#3a2a5c']])}</defs><rect width="${W}" height="${H}" fill="url(#s)"/>${stars(50, W, 220)}
 ${burst(250, 120, 78, '#ffd27a')}${burst(520, 92, 62, '#ff8f7a')}${burst(640, 170, 48, '#9cc3ff')}${burst(390, 190, 40, '#8fe3b0')}
 <g fill="#080c1a">${trees}</g><rect y="318" width="${W}" height="102" fill="#0b1024"/>`;
+  } else if (kind === 'shore') {
+    body = `<defs>${defsSky('s', [[0, '#2f86c9'], [1, '#bfe4f2']])}${defsSky('w', [[0, '#2fb7b0'], [1, '#1c7fa6']])}</defs><rect width="${W}" height="232" fill="url(#s)"/>
+<circle cx="610" cy="86" r="42" fill="#fff3c4"/><g fill="#fff" opacity=".88"><ellipse cx="170" cy="80" rx="70" ry="16"/><ellipse cx="225" cy="66" rx="48" ry="14"/><ellipse cx="450" cy="132" rx="60" ry="12"/></g>
+<rect y="230" width="${W}" height="92" fill="url(#w)"/><path d="M0 300 Q200 284 400 300 T800 292 V420 H0Z" fill="#f1dfb5"/><path d="M0 300 Q200 284 400 300 T800 292" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+<g transform="translate(250 336)"><path d="M0 0 L-6 -118" stroke="#5b4630" stroke-width="5"/><path d="M-96 -92 Q-6 -178 84 -100 Q-6 -124 -96 -92Z" fill="#e4572e"/><path d="M-50 -112 Q-6 -162 36 -117 Q-6 -129 -50 -112Z" fill="#fff3e0"/></g>
+${palm(668, 440, 300, -40, 0.9, false)}`;
+  } else if (kind === 'road') {
+    body = `<defs>${defsSky('s', [[0, '#3c8fd0'], [1, '#cfe9f5']])}</defs><rect width="${W}" height="${H}" fill="url(#s)"/>
+<g fill="#fff" opacity=".9"><ellipse cx="150" cy="90" rx="80" ry="18"/><ellipse cx="210" cy="74" rx="52" ry="16"/><ellipse cx="610" cy="120" rx="90" ry="18"/><ellipse cx="560" cy="104" rx="50" ry="15"/></g>
+<path d="M0 262 Q120 232 240 250 T480 240 Q620 226 800 252 V420 H0Z" fill="#2f6b4a"/><path d="M0 290 Q200 270 400 284 T800 276 V420 H0Z" fill="#3f8a5c"/>
+<path d="M300 420 L388 262 L412 262 L500 420Z" fill="#3a3f4b"/>
+<g fill="#f4e7b0">${[0, 1, 2, 3, 4].map((i) => `<path d="M${f(399 - 1 - i * 1.6)} ${270 + i * 30} h${f(2 + i * 3.2)} l${f(1 + i * 0.8)} ${14 + i * 2} h-${f(4 + i * 4.8)}z"/>`).join('')}</g>`;
+  } else if (kind === 'home') {
+    body = `<defs>${defsSky('s', [[0, '#0d1533'], [0.7, '#27305e'], [1, '#56507a']])}</defs><rect width="${W}" height="${H}" fill="url(#s)"/>${stars(80, W, 300)}
+<path d="M0 300 Q200 276 400 292 T800 284 V420 H0Z" fill="#dfe7f2"/><path d="M0 334 Q220 312 440 328 T800 320 V420 H0Z" fill="#c9d4e6"/>
+<g fill="#0f1a2c"><path d="M110 302 l34 -122 l34 122z"/><path d="M186 308 l26 -92 l26 92z"/><path d="M672 298 l30 -106 l30 106z"/></g>
+<g transform="translate(450 192)"><path d="M0 104 V46 L64 0 L128 46 V104Z" fill="#141a2e"/><rect x="18" y="58" width="28" height="26" fill="#ffd98a"/><rect x="82" y="58" width="28" height="26" fill="#ffd98a"/><rect x="54" y="68" width="20" height="36" fill="#0b1024"/><path d="M-8 48 L64 -4 L136 48" fill="none" stroke="#eef3fa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   } else {
     body = `<defs>${defsSky('s', [[0, '#1b2a5e'], [0.5, '#7a4a78'], [0.8, '#f08a5a'], [1, '#ffd58f']])}${defsSky('w', [[0, '#5a4a78'], [1, '#141a3a']])}</defs><rect width="${W}" height="262" fill="url(#s)"/>
 <circle cx="300" cy="262" r="56" fill="#ffe9b0"/><rect y="262" width="${W}" height="98" fill="url(#w)"/>

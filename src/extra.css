@@ -9,9 +9,9 @@
 .fx-strip::before{content:"";position:absolute;left:15px;top:10px;bottom:26px;width:2px;background:var(--hair)}
 .fx-node{position:relative;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:2px 0}
 .fx-dot{justify-self:center;width:12px;height:12px;margin-top:7px;border-radius:50%;border:2px solid var(--accent);background:var(--paper);position:relative;z-index:1}
-.fx-node.star .fx-dot{width:16px;height:16px;margin-top:5px;border:0;background:var(--show);box-shadow:0 0 0 4px var(--paper)}
+.fx-node.fx-star .fx-dot{width:16px;height:16px;margin-top:5px;border:0;background:var(--show);box-shadow:0 0 0 4px var(--paper)}
 .fx-node h3{margin:2px 0 0;font:600 17px/1.3 var(--text)}
-.fx-node.star h3{font:400 24px/1.12 var(--display)}
+.fx-node.fx-star h3{font:400 24px/1.12 var(--display)}
 .fx-sub{margin:2px 0 0;font-size:14.5px;color:var(--mute)}
 .fx-node .acts{margin-top:8px}
 .fx-leg{position:relative;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;padding:14px 0}

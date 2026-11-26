@@ -6,15 +6,16 @@ module.exports = {
   id: 'florida2026',
   title: 'Florida',
   tabTitle: 'Florida · December 2026',
-  dates: 'December 24 to 27, 2026',
+  dates: 'December 24 to January 3',
   who: 'Max · Bridget · Hayden · the four girls',
   timeZone: 'America/New_York',
   departs: [2026, 11, 24],          // year, month (0 = January), day
   checked: 'November 26, 2026',
+  totalDays: 11,                    // December 24 through January 3
 
   homes: [
     { label: 'The hotel · Dec 25 to 27', name: 'Port Orleans Riverside', line: '1251 Riverside Dr, Lake Buena Vista, FL 32830 · check-in 3:00 PM', addr: RIVERSIDE, action: 'Drive to the hotel' },
-    { label: 'The beach house · from Dec 27', name: 'Marco Island', line: 'Address to add once the host confirms', addr: 'Marco Island, FL', action: 'Drive to Marco Island' }
+    { label: 'The beach house · Dec 27 to Jan 2', name: 'Marco Island', line: 'Address to add once the host confirms', addr: 'Marco Island, FL', action: 'Drive to Marco Island' }
   ],
 
   bookingsIntro: 'done. Rooms, park tickets and Lightning Lane come to roughly $3,300 for the seven of you, before food and fuel.',
@@ -28,6 +29,7 @@ module.exports = {
     { group: 'By December 18', items: [
       { k: 'Lightning Lane Multi Pass', sub: 'Opens Fri Dec 18, 6:00 AM Central · for 5', cost: 'about $240', tix: 'll' },
       { k: 'My Disney Experience app', sub: 'All three adults · link rooms and tickets, check in online' },
+      { k: 'A bed for Saturday, January 2', sub: "Chattanooga, on the way home · Bridget's family if they are home, or a hotel" },
       { k: 'Rental van details', sub: 'Seven seats plus luggage · three car seats and a booster · every driver on the agreement', tix: 'van' }
     ] },
     { group: 'The week before', items: [
@@ -107,11 +109,77 @@ module.exports = {
         { leg: 'Drive', icon: 'taxi', text: '1 hr 15 min · I-75 south to exit 101, then Collier Blvd', to: 'Marco Island, FL' },
         { t: '2:00', ap: 'PM', m: 840, kind: 'stop', label: 'Groceries', title: 'Grocery stop', note: '30 minutes on Collier Blvd or on the island.' },
         { t: '2:30', ap: 'PM', m: 870, kind: 'arrive', feature: true, title: 'Marco Island', addr: 'Marco Island, FL', note: 'Between 2:30 and 3:30, depending on traffic. Unload, then the beach.' }
-      ] }
+      ] },
+
+    { date: '2026-12-28', dates: ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01'], strip: ['Marco', '28–1'], short: 'Mon to Fri · Dec 28 to Jan 1', word: 'five', long: 'Monday, December 28 to Friday, January 1', gold: 'no schedule', title: 'Marco Island',
+      toc: 'Five beach days · a few ideas, nothing booked', icon: 'home', pace: 1, art: 'shore',
+      lede: 'Five days with nothing on the clock. These are ideas for when someone asks what to do today.',
+      facts: [['Checked in', 'Sun Dec 27'], ['Check out', 'Sat Jan 2'], ['Nights', '6'], ['Booked', 'Nothing']],
+      ideasTitle: 'Ideas, in no order',
+      ideas: [
+        { name: 'Tigertail Beach', meta: '480 Hernando Dr · $8 parking', note: 'A calm lagoon on one side and the Gulf on the other, with a playground, restrooms and clear tidal pools for the little ones. Good shelling. Go early for a parking spot.', addr: 'Tigertail Beach Park, 480 Hernando Dr, Marco Island, FL 34145' },
+        { name: 'Mackle Park', meta: '1361 Andalusia Terrace · free', note: 'A big playground, a fenced toddler area with baby swings, and a spray park. The break from sand.', addr: 'Mackle Park, 1361 Andalusia Terrace, Marco Island, FL 34145' },
+        { name: 'Dolphin Explorer boat', meta: 'Rose Marina, 951 Bald Eagle Dr · book ahead', note: 'A dolphin research boat that also stops on a barrier island for shelling. Children under two ride free but still need a ticket.', addr: '951 Bald Eagle Dr, Marco Island, FL 34145' },
+        { name: 'Night Lights at Naples Botanical Garden', meta: 'From 6:00 PM · $36 adults, $14 children', note: 'The garden lit up for the holidays, with live music. It runs through January 3 and is closed on December 31. Tickets are timed, so buy ahead.', addr: 'Naples Botanical Garden, 4820 Bayshore Dr, Naples, FL 34112' },
+        { name: 'New Year fireworks', meta: 'Not confirmed', note: 'The City of Naples moved its show to January 3 last year, and I found nothing announced for this year. Check the city page before planning around it.' },
+        { name: 'South Marco Beach', meta: 'The other public beach', note: 'For a plain beach day and the sunset.', addr: 'South Marco Beach, Marco Island, FL' }
+      ],
+      planb: 'A rainy day: Mackle Park has a community center, and the island has a movie theater.' },
+
+    { date: '2027-01-02', strip: ['Sat', '2'], short: 'Sat · Jan 2', word: 'six', long: 'Saturday, January 2', title: 'North to Chattanooga',
+      toc: 'Leave at 9:00 AM · 761 miles · Chattanooga by 9:15 PM', icon: 'taxi', pace: 3, art: 'road',
+      lede: 'The drive home takes two days, with a night in Chattanooga near the halfway point. Today is the long one: almost eleven hours of driving and two stops.',
+      facts: [['Leave', '9:00 AM'], ['Driving', '10 hr 47'], ['Miles', '761'], ['Arrive', '9:15 PM']],
+      stops: [
+        { t: '8:00', ap: 'AM', m: 480, kind: 'prep', title: 'Pack up and check out', note: 'Breakfast, load the van, a last look for shells and chargers.', alt: ['Not confirmed', 'The checkout time. Ask the host.'] },
+        { t: '9:00', ap: 'AM', m: 540, kind: 'go', title: 'Leave Marco Island', note: 'Collier Blvd to I-75 north, and stay on it all day.' },
+        { leg: 'Drive', icon: 'taxi', text: '3 hr 35 min · 248 miles · I-75 north past Tampa', to: 'Wildwood, FL' },
+        { t: '12:35', ap: 'PM', m: 755, kind: 'meal', label: 'Lunch', title: 'Lunch stop: Wildwood, Florida', place: 'I-75 exit 329', note: '45 minutes for lunch, fuel and bathrooms.' },
+        { leg: 'Drive', icon: 'taxi', text: '4 hr · 293 miles · into Georgia', to: "Buc-ee's, 7001 Russell Pkwy, Fort Valley, GA 31030" },
+        { t: '5:20', ap: 'PM', m: 1040, kind: 'meal', label: 'Dinner', title: "Dinner at Buc-ee's, Fort Valley", place: 'I-75 exit 144, Georgia', addr: "Buc-ee's, 7001 Russell Pkwy, Fort Valley, GA 31030", note: '45 minutes. The same one as Christmas breakfast. Pajamas on before you leave.' },
+        { leg: 'Drive', icon: 'taxi', text: '3 hr 12 min · 220 miles · through Atlanta after dark', to: 'Chattanooga, TN' },
+        { t: '9:15', ap: 'PM', m: 1275, kind: 'arrive', feature: true, title: 'Chattanooga', addr: 'Chattanooga, TN', note: "Bridget's family if they are home, or a hotel just off the interstate.", alt: ['Shorter day', 'Stop near Adairsville or Cartersville, Georgia, about 45 minutes sooner, and drive that much more tomorrow.'] }
+      ],
+      planb: 'To do it in one push instead: the drive is 20 hr 23 min and 1,384 miles straight through. Leaving at 9:00 AM puts you home around 7:00 AM Sunday, after driving all night on a full day awake. Two days is the safer plan with the girls.' },
+
+    { date: '2027-01-03', strip: ['Sun', '3'], short: 'Sun · Jan 3', word: 'seven', long: 'Sunday, January 3', title: 'Home',
+      toc: 'Leave at 8:00 AM · 642 miles · Barrington by 6:00 PM', icon: 'home', pace: 2, art: 'home',
+      lede: 'Nine and a half hours of driving, two stops, and home before bedtime. The clock changes three times on the way, and the phones handle it.',
+      facts: [['Leave', '8:00 AM ET'], ['Driving', '9 hr 36'], ['Miles', '642'], ['Home', '5:50 PM CT']],
+      stops: [
+        { t: '7:15', ap: 'AM', m: 435, kind: 'prep', title: 'Breakfast and load up' },
+        { t: '8:00', ap: 'AM ET', m: 480, kind: 'go', title: 'Leave Chattanooga', note: 'I-24 west to Nashville, then I-65 north.' },
+        { leg: 'Drive', icon: 'taxi', text: '3 hr 9 min · 208 miles · Central time starts on the way', to: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171" },
+        { t: '10:10', ap: 'AM CT', m: 670, kind: 'stop', title: "Buc-ee's, Smiths Grove", place: 'I-65 exit 38, Kentucky', addr: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171", note: '30 minutes. Fuel, bathrooms, snacks.' },
+        { leg: 'Drive', icon: 'taxi', text: 'about 3 hr 30 min · I-65 north through Louisville and Indianapolis', to: 'Lebanon, IN' },
+        { t: '3:15', ap: 'PM ET', m: 915, kind: 'meal', label: 'Late lunch', title: 'Stop: Lebanon, Indiana', place: 'I-65 exits 139 and 140', note: '40 minutes. A meal and the last fuel.' },
+        { leg: 'Drive', icon: 'taxi', text: '2 hr 55 min · I-65 to Gary, then I-80/94 and I-294', to: 'Barrington, IL' },
+        { t: '5:50', ap: 'PM CT', m: 1130, kind: 'arrive', feature: true, title: 'Home', note: 'Barrington, about 6:00 PM. Unload only what you need tonight.' }
+      ],
+      planb: 'It is the last Sunday of the holidays, so allow an extra hour. If you are running late, skip the sit-down stop in Lebanon and eat in the van.' }
   ],
 
   route: {
     intro: '1,204 miles to Disney, then about 237 more to the beach.',
+    home: {
+      title: 'The drive home',
+      intro: '1,384 miles straight through. This plan takes two days, with a night in Chattanooga.',
+      nodes: [
+        { when: 'Sat Jan 2, 9:00 AM', name: 'Marco Island', sub: 'Mile 0 going home' },
+        { road: '75', text: '3 hr 35 min · 248 miles' },
+        { when: 'Sat 12:35 PM', name: 'Wildwood, Florida', sub: 'Lunch · 45 min', addr: 'Wildwood, FL' },
+        { road: '75', text: '4 hr · 293 miles' },
+        { when: 'Sat 5:20 PM', name: "Buc-ee's, Fort Valley, Georgia", sub: 'Dinner · 45 min · mile 541', addr: "Buc-ee's, 7001 Russell Pkwy, Fort Valley, GA 31030" },
+        { road: '75', text: '3 hr 12 min · 220 miles' },
+        { when: 'Sat 9:15 PM', name: 'Chattanooga, Tennessee', sub: 'Overnight · mile 761', addr: 'Chattanooga, TN', star: true },
+        { road: '24', text: '3 hr 9 min · 208 miles', zone: 'Central time in Kentucky' },
+        { when: 'Sun 10:10 AM CT', name: "Buc-ee's, Smiths Grove, Kentucky", sub: 'Stop · 30 min · mile 969', addr: "Buc-ee's, 4001 Smiths Grove-Scottsville Rd, Smiths Grove, KY 42171" },
+        { road: '65', text: 'about 3 hr 30 min', zone: 'Eastern time again in Indiana' },
+        { when: 'Sun 3:15 PM ET', name: 'Lebanon, Indiana', sub: 'Late lunch · 40 min', addr: 'Lebanon, IN' },
+        { road: '65', text: '2 hr 55 min', zone: 'Central time from Gary on' },
+        { when: 'Sun 5:50 PM CT', name: 'Barrington, Illinois', sub: 'Home · mile 1,403', star: true }
+      ]
+    },
     nodes: [
       { when: 'Thu 6:00 PM CT', name: 'Barrington, Illinois', sub: 'Mile 0' },
       { road: '65', text: '2 hr 55 min', zone: 'Eastern time starts in Indiana' },
@@ -129,7 +197,7 @@ module.exports = {
       { road: 'Bus', text: 'about 11 min' },
       { when: 'Sat Dec 26', name: 'Magic Kingdom', sub: 'Gates by 7:45 AM · fireworks at 8:00 PM', addr: 'Magic Kingdom Park, Lake Buena Vista, FL' },
       { road: '75', text: '3 hr 30 min · about 237 miles' },
-      { when: 'Sun 2:30 PM', name: 'Marco Island', sub: 'The beach house, through Jan 2', addr: 'Marco Island, FL', star: true }
+      { when: 'Sun Dec 27, 2:30 PM', name: 'Marco Island', sub: 'The beach house, through Jan 2', addr: 'Marco Island, FL', star: true }
     ],
     cap: 'Miles and drive times are from Google Maps on November 26. Stop times are estimates built around them. Tolls: the Illinois Tollway, the I-65 bridge at Louisville, and the Florida Turnpike.'
   },
@@ -149,9 +217,11 @@ module.exports = {
   info: {
     drive: [
       { eyebrow: 'Down · Thursday, December 24', from: 'Barrington', at: '6:00 PM CT', to: 'Port Orleans Riverside', arr: '3:30 PM ET Friday', note: '1,204 miles and 18 hours of driving, about 20.5 hours with five stops. I-65 to Nashville, I-24 to Chattanooga, I-75 through Georgia, the Florida Turnpike, I-4.' },
-      { eyebrow: 'On · Sunday, December 27', from: 'Port Orleans Riverside', at: '9:45 AM', to: 'Marco Island', arr: 'about 2:30 PM', note: 'About 3 hr 30 min. 237 miles by I-4 and I-75, or 204 miles on the toll route.' }
+      { eyebrow: 'On · Sunday, December 27', from: 'Port Orleans Riverside', at: '9:45 AM', to: 'Marco Island', arr: 'about 2:30 PM', note: 'About 3 hr 30 min. 237 miles by I-4 and I-75, or 204 miles on the toll route.' },
+      { eyebrow: 'Home · Saturday, January 2', from: 'Marco Island', at: '9:00 AM', to: 'Chattanooga', arr: '9:15 PM', note: '761 miles and 10 hr 47 min of driving, with lunch in Wildwood, Florida, and dinner at the Fort Valley Buc-ee\'s.' },
+      { eyebrow: 'Home · Sunday, January 3', from: 'Chattanooga', at: '8:00 AM ET', to: 'Barrington', arr: 'about 5:50 PM CT', note: '642 miles and 9 hr 36 min of driving. Straight through from Marco Island it is 1,384 miles and 20 hr 23 min.' }
     ],
-    driveCap: 'Leaving at 5:00 PM instead of 6:00 moves everything up an hour and gets you to the hotel by 2:30.',
+    driveCap: 'On the way down, leaving at 5:00 PM instead of 6:00 moves everything up an hour and gets you to the hotel by 2:30.',
     know: [
       ['The hotel', "Disney's Port Orleans Resort - Riverside, 1251 Riverside Dr, Lake Buena Vista. Check-in 3:00 PM Friday, checkout Sunday by 11:00 AM. Disney lists refurbishment work on rooms and some public areas through mid-2027."],
       ['Driver shifts', 'Each adult drives a leg, stays awake in the front seat for the next, then sleeps for the third. Nobody drives more than about four hours at a stretch.'],
@@ -164,7 +234,10 @@ module.exports = {
       ['Weather', 'Snow or ice in Indiana and Kentucky on Christmas Eve is the main risk to the drive. Check the forecast on the 23rd.']
     ],
     confirm: [
-      ['Departure time', 'Every drive time assumes 6:00 PM.'],
+      ['Departure time', 'Every drive time on the way down assumes 6:00 PM.'],
+      ['The night of January 2', 'Chattanooga is the plan. Ask Bridget\'s family, or book a hotel.'],
+      ['Airbnb checkout time', 'The plan has you leaving at 9:00 AM on January 2.'],
+      ['New Year fireworks', 'Nothing announced for Naples that I could find.'],
       ['Parade times', 'Noon and 3:00 PM on the 26th are expected, not posted.'],
       ['Park hours', 'Check again the week before.'],
       ['Stops 1 and 5', 'Lebanon and Lake City are ordinary highway exits. I did not check which stations are open on Christmas.'],
@@ -182,7 +255,8 @@ module.exports = {
       ['Two rooms, two nights', 'about $1,930 with tax'],
       ['Five park tickets', '$1,129 with tax'],
       ['Lightning Lane for five', 'about $240'],
-      ['Fuel', 'roughly $260'],
+      ['Fuel, both ways', 'roughly $500'],
+      ['Hotel on January 2', 'if you need one'],
       ['Strollers at the park', '$46 if you rent a single and a double']
     ]
   }

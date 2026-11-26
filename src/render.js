@@ -49,13 +49,14 @@ module.exports = function render(T) {
 </div></div></div>`;
 
   // ---- plan: the overview, then one pane per day
-  const dstrip = '<div class="dstrip"><label for="d0" class="ds0"><svg class="dsi" aria-hidden="true"><use href="#i-week"/></svg><small>Trip</small></label>' + days.map((d, i) => `<label for="d${i + 1}" class="ds${i + 1}"><small>${d.dow}</small><b>${d.n}</b></label>`).join('') + '</div>';
-  const toc = days.map((d, i) => `<li><label for="d${i + 1}"><span class="n">${i + 1}</span><span><span class="eyebrow mute">${d.dow} · Dec ${d.n}${d.gold ? ` <span class="gold">· ${esc(d.gold)}</span>` : ''}</span><span class="t">${esc(d.title)}</span><span class="m">${esc(d.toc)}</span></span><span class="side"><svg class="dico" aria-hidden="true"><use href="#i-${d.icon}"/></svg><span class="pace" title="Pace">${[1, 2, 3].map((p) => `<i class="${p <= d.pace ? 'f' : ''}"></i>`).join('')}</span></span></label></li>`).join('');
+  const dstrip = '<div class="dstrip"><label for="d0" class="ds0"><svg class="dsi" aria-hidden="true"><use href="#i-week"/></svg><small>Trip</small></label>' + days.map((d, i) => `<label for="d${i + 1}" class="ds${i + 1}"><small>${esc((d.strip || [d.dow])[0])}</small><b>${esc((d.strip || [0, d.n])[1])}</b></label>`).join('') + '</div>';
+  const toc = days.map((d, i) => `<li><label for="d${i + 1}"><span class="n">${i + 1}</span><span><span class="eyebrow mute">${esc(d.short || d.dow + ' · Dec ' + d.n)}${d.gold ? ` <span class="gold">· ${esc(d.gold)}</span>` : ''}</span><span class="t">${esc(d.title)}</span><span class="m">${esc(d.toc)}</span></span><span class="side"><svg class="dico" aria-hidden="true"><use href="#i-${d.icon}"/></svg><span class="pace" title="Pace">${[1, 2, 3].map((p) => `<i class="${p <= d.pace ? 'f' : ''}"></i>`).join('')}</span></span></label></li>`).join('');
   const week = `<div class="pane p-plan pd0"><div class="col">${dstrip}<section class="sec wrap" id="week"><h2>The trip</h2><ol class="toc">${toc}</ol><p class="cap">Tap a day to open it. Inside a day, the Drive rows between stops are buttons: tap one for directions. The dots show the pace: one is an easy day, three is a big one.</p></section></div></div>`;
 
+  const ideas = (d) => `<p class="eyebrow sub">${esc(d.ideasTitle)}</p><ul class="say">` + d.ideas.map((x) => `<li><b>${esc(x.name)}</b>${x.meta ? `<span class="pe">${esc(x.meta)}</span>` : ''}<i>${esc(x.note)}</i>${x.addr ? `<p class="acts"><a href="${maps(x.addr)}">${ico('route')}Directions</a></p>` : ''}</li>`).join('') + '</ul>';
   const dayPane = (d, i) => {
     let meal = 0;
-    const rows = d.stops.map((s, j) => {
+    const rows = (d.stops || []).map((s, j) => {
       if (s.leg) {
         const how = s.how ? `<details class="how"><summary>${ico(s.icon)}${esc(s.how[0])}</summary><p>${esc(s.how[1])}</p></details>` : '';
         if (s.to) return `<li class="leg"><span></span><span></span><div class="lw"><p><a class="go" href="${maps(s.to)}"><b class="lp">${ico(s.icon)}${esc(s.leg)}<span class="arr" aria-hidden="true">↗</span></b>${esc(s.text)}</a></p>${how}</div></li>`;
@@ -74,15 +75,15 @@ module.exports = function render(T) {
     const prev = i === 0 ? '<label for="d0" class="pill">‹ Trip</label>' : `<label for="d${i}" class="pill">‹ Day ${i}</label>`;
     const next = i === N - 1 ? '<label for="d0" class="pill">Trip ›</label>' : `<label for="d${i + 2}" class="pill">Day ${i + 2} ›</label>`;
     const planb = d.planb ? `<aside class="planb"><p class="eyebrow">If plans change</p><p>${esc(d.planb)}</p></aside>` : '';
-    return `<div class="pane p-plan pd${i + 1}"><div class="col">${dstrip}<section class="day" id="day${i + 1}" data-date="${d.date}"><header class="opener"><img src="${art.dayImage(d.art)}" alt=""><div class="ot"><p class="eyebrow">Day ${d.word} · ${esc(d.long)}${d.gold ? ` · <span class="gold">${esc(d.gold)}</span>` : ''}</p><h2>${esc(d.title)}</h2></div></header><div class="wrap"><p class="lede">${esc(d.lede)}</p><dl class="facts">${facts}</dl><div class="tools"><label for="t-map" class="pill">${ico('route')}The whole route</label><label for="brief" class="tg" title="Hide pictures and descriptions">Brief<span class="sw"></span></label></div><ol class="plan">${rows}</ol>${planb}<div class="dnav">${prev}${next}</div></div></section></div></div>`;
+    return `<div class="pane p-plan pd${i + 1}"><div class="col">${dstrip}<section class="day" id="day${i + 1}" data-date="${d.date}"${d.dates ? ` data-dates="${d.dates.join(' ')}"` : ''}><header class="opener"><img src="${art.dayImage(d.art)}" alt=""><div class="ot"><p class="eyebrow">Day ${d.word} · ${esc(d.long)}${d.gold ? ` · <span class="gold">${esc(d.gold)}</span>` : ''}</p><h2>${esc(d.title)}</h2></div></header><div class="wrap"><p class="lede">${esc(d.lede)}</p><dl class="facts">${facts}</dl><div class="tools"><label for="t-map" class="pill">${ico('route')}The whole route</label><label for="brief" class="tg" title="Hide pictures and descriptions">Brief<span class="sw"></span></label></div>${d.ideas ? ideas(d) : `<ol class="plan">${rows}</ol>`}${planb}<div class="dnav">${prev}${next}</div></div></section></div></div>`;
   };
 
   // ---- route: a strip map of the whole drive
   const R = T.route;
-  const strip = R.nodes.map((x) => x.road
+  const stripOf = (nodes) => nodes.map((x) => x.road
     ? `<li class="fx-leg"><span class="fx-road${/^\d+$/.test(x.road) ? ' sh' : ''}">${esc(x.road)}</span><p>${esc(x.text)}${x.zone ? `<i>${esc(x.zone)}</i>` : ''}</p></li>`
-    : `<li class="fx-node${x.star ? ' star' : ''}"><span class="fx-dot"></span><div><p class="eyebrow mute">${esc(x.when)}</p><h3>${esc(x.name)}</h3><p class="fx-sub">${esc(x.sub)}</p>${x.addr ? `<p class="acts"><a href="${maps(x.addr)}">${ico('route')}Directions</a></p>` : ''}</div></li>`).join('');
-  const route = `<div class="pane p-map"><div class="col"><section class="sec wrap" id="route"><h2>The route</h2><p class="intro">${esc(R.intro)}</p><ol class="fx-strip">${strip}</ol><p class="cap">${esc(R.cap)}</p></section></div></div>`;
+    : `<li class="fx-node${x.star ? ' fx-star' : ''}"><span class="fx-dot"></span><div><p class="eyebrow mute">${esc(x.when)}</p><h3>${esc(x.name)}</h3><p class="fx-sub">${esc(x.sub)}</p>${x.addr ? `<p class="acts"><a href="${maps(x.addr)}">${ico('route')}Directions</a></p>` : ''}</div></li>`).join('');
+  const route = `<div class="pane p-map"><div class="col"><section class="sec wrap" id="route"><h2>The route</h2><p class="intro">${esc(R.intro)}</p><ol class="fx-strip">${stripOf(R.nodes)}</ol><h2 style="margin-top:40px">${esc(R.home.title)}</h2><p class="intro">${esc(R.home.intro)}</p><ol class="fx-strip">${stripOf(R.home.nodes)}</ol><p class="cap">${esc(R.cap)}</p></section></div></div>`;
 
   // ---- tickets
   const K = T.tickets;
@@ -105,7 +106,7 @@ module.exports = function render(T) {
 
   // the four rules the Paris stylesheet writes per ticket, for this trip's tickets
   const tixCss = K.items.map((k) => `#t-tix-${k.id}:checked~main #tk-${k.id}{order:-1}#t-tix-${k.id}:checked~main #tk-${k.id} .tkb{display:block}#t-tix-${k.id}:checked~main #tk-${k.id} .tkh b{color:var(--accent)}#t-tix-${k.id}:checked~main #tk-${k.id} .chev{transform:rotate(-135deg);top:28px}`).join('\n');
-  const cfg = JSON.stringify({ id: T.id, tz: T.timeZone, departs: T.departs, days: N });
+  const cfg = JSON.stringify({ id: T.id, tz: T.timeZone, departs: T.departs, days: N, total: T.totalDays });
   const js = read('app.js').replace('__CFG__', cfg);
 
   return `<!doctype html>
